@@ -1,6 +1,6 @@
 # Studio Booking
 
-[Open Studio Booking](https://line-nail-booking-demo.ylliuzz.chatgpt.site/)
+[Open Studio Booking](https://studio-booking.ylliuzz.chatgpt.site/)
 
 ## Manage appointments
 
