@@ -1,8 +1,8 @@
 # LUMI Nail Studio
 
-Lumi is a booking and appointment management system for a one-person nail studio in Taiwan. Open Lumi to use the original Traditional Chinese booking page with fictional contact details. Each browser gets its own booking space. LINE notifications are disabled for reviewers.
+Lumi is the appointment system for a one-person nail studio in Taiwan. Customers use the studio’s Traditional Chinese booking page to view availability and request an appointment.
 
-[Open Lumi](https://studio.lumilacquer.com/booking)
+[Open the studio booking page](https://booking.lumilacquer.com/booking)
 
 ## Repository contents
 
