@@ -2,11 +2,11 @@
 
 Lumi is a booking and appointment management system for a one-person nail studio in Taiwan. Open Lumi to use the original Traditional Chinese booking page with fictional contact details. Each browser gets its own booking space. LINE notifications are disabled for reviewers.
 
-[Open Lumi](https://studio-booking.ylliuzz.chatgpt.site/)
+[Open Lumi](https://studio.lumilacquer.com/booking)
 
-## Browser-based booking fallback
+## Repository contents
 
-When the Windows host is offline, the same link loads Studio Booking. This repository contains that browser-based appointment book and its reproducible Chrome test.
+This repository retains the earlier browser-based appointment book and its Chrome test. The link above opens the original Lumi booking page running on the studio's Windows host.
 
 ## Manage appointments
 
