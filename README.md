@@ -1,6 +1,12 @@
-# Studio Booking
+# LUMI Nail Studio
 
-[Open Studio Booking](https://studio-booking.ylliuzz.chatgpt.site/)
+Lumi is a booking and appointment management system for a one-person nail studio in Taiwan. Open the review site to try the original Traditional Chinese booking and studio screens with fictional contact details. Each browser gets its own booking space. LINE notifications are disabled for reviewers.
+
+[Open Lumi](https://studio-booking.ylliuzz.chatgpt.site/)
+
+## Browser-based booking fallback
+
+When the Windows host is offline, the same link loads Studio Booking. This repository contains that browser-based appointment book and its reproducible Chrome test.
 
 ## Manage appointments
 
