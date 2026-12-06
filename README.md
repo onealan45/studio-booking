@@ -1,22 +1,31 @@
-# Studio Booking demo
+# Studio Booking
 
-This interactive case study simulates standard bookings, owner approval for custom nail art, and rescheduling for a one-person nail studio. All appointments are fictional. The demo runs in the browser with HTML, CSS, and JavaScript.
+[Open Studio Booking](https://line-nail-booking-demo.ylliuzz.chatgpt.site/)
 
-## Try the rescheduling flow
+## Manage appointments
 
-1. Open `index.html` in a browser and select **Reschedule**.
-2. Select **Request 14:00**. Jamie keeps 10:00 while the studio holds 14:00 for review.
-3. Select **Approve change**. Jamie moves to 14:00 and the studio releases 10:00.
-4. Select **Book 10:00 for Alex**. The studio calendar shows Alex at 10:00 and Jamie at 14:00.
-5. Select **Reset scenario** to restore Jamie's original appointment.
+1. Enter a client name and choose a service, date, and time.
+2. Select **Book appointment** for a manicure. For custom nail art, select **Request custom appointment**, then **Approve request** in the schedule.
+3. To move a confirmed appointment, select **Reschedule**, choose a new date and time, and select **Request change**. Both times remain held.
+4. Select **Approve change** to confirm the new time and release the original time for another client.
+
+Appointments stay in this browser profile for the site address. Clearing the site’s data also clears its appointments.
+
+## Run locally
+
+From the directory that contains this README, run the following command. Open `http://127.0.0.1:8000/` in Chrome.
+
+```sh
+python -m http.server 8000 --bind 127.0.0.1
+```
 
 ## Verify in Chrome
 
-Install Node.js and Google Chrome. Run these commands in the directory that contains `index.html`.
+Install Node.js and Google Chrome. From the same directory, run these commands. The check runs its own local server and uses a clean browser profile.
 
 ```sh
 npm install --no-save --no-package-lock playwright
 node verify.cjs
 ```
 
-If you already have Playwright installed elsewhere, set `PLAYWRIGHT_MODULE` to that module's path and run `node verify.cjs`. The check opens the demo in Chrome and verifies all three scenarios, the slot assignments, and resets.
+If Playwright is already installed elsewhere, set `PLAYWRIGHT_MODULE` to its module path and run `node verify.cjs`.

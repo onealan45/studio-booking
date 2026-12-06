@@ -1,52 +1,99 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'; img-src 'none'">
-<title>Studio Booking · Interactive Case Study</title>
-<meta name="description" content="An interactive case study of a LINE-first booking workflow for a one-person nail studio.">
-<link rel="stylesheet" href="style.css">
-<script src="demo.js" defer></script>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="robots" content="noindex, nofollow">
+	<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'; img-src 'none'">
+	<title>Studio Booking</title>
+	<meta name="description" content="An appointment book for manicures and custom nail art.">
+	<link rel="stylesheet" href="style.css">
+	<script src="booking.js" defer></script>
 </head>
 <body>
-<header class="masthead"><div class="brand"><span class="mark" aria-hidden="true">✦</span> Studio Booking</div><a href="#build">About the build</a></header>
-<main>
-<section class="hero" aria-labelledby="headline">
-<p class="eyebrow">PRODUCT CASE STUDY</p>
-<h1 id="headline">A booking desk<br>for one nail studio.</h1>
-<p class="intro">A LINE-first workflow that confirms standard appointments, routes custom requests to the owner, and keeps a confirmed slot protected during rescheduling.</p>
-<a class="primary intro-link" href="#demo">Try the workflow</a>
-</section>
-<section id="demo" class="demo" aria-labelledby="demo-heading">
-<div class="demo-header"><div><h2 id="demo-heading">Try a booking scenario</h2><p>Interactive simulation with fictional appointments.</p></div><button type="button" id="reset" class="quiet">Reset scenario</button></div>
-<div class="scenario-nav" aria-label="Booking scenarios">
-<button type="button" data-scenario="standard" aria-pressed="true">Standard booking</button>
-<button type="button" data-scenario="custom" aria-pressed="false">Custom request</button>
-<button type="button" data-scenario="reschedule" aria-pressed="false">Reschedule</button>
-</div>
-<div class="workspace">
-<section class="panel" aria-labelledby="customer-heading">
-<h3 id="customer-heading">Customer view</h3>
-<p id="customer-detail"></p>
-<button type="button" id="customer-action" class="primary"></button>
-</section>
-<section class="panel owner" aria-labelledby="owner-heading">
-<h3 id="owner-heading">Studio view</h3>
-<p id="owner-detail"></p>
-<button type="button" id="owner-action" class="primary" hidden></button>
-<dl id="slots" hidden><div><dt>10:00 · Original</dt><dd id="original-slot"></dd></div><div><dt>14:00 · Requested</dt><dd id="requested-slot"></dd></div></dl>
-</section>
-</div>
-<p id="status" role="status" class="status"></p>
-</section>
-<section id="build" class="build" aria-labelledby="build-heading">
-<h2 id="build-heading">What I’m building</h2>
-<div><p>The underlying project is a booking system for an independent nail studio. Customers enter from LINE, choose a service and a time, and can include a reference image. The studio owner sees requests requiring manual review.</p>
-<h3>Next with Grok Build</h3><p>I plan to review the booking system’s Playwright suite with Grok Build. I’ll start with the rescheduling flow shown here. Both slots should stay held during review, and a second customer should be able to book 10:00 after approval.</p></div>
-</section>
-</main>
-<footer>Studio Booking <span>Demonstration data only</span></footer>
+	<header class="masthead">
+		<a class="brand" href="#top"><span class="mark" aria-hidden="true">✦</span> Studio Booking</a>
+		<a href="#book">Schedule</a>
+	</header>
+	<main id="top">
+		<section class="hero" aria-labelledby="headline">
+			<h1 id="headline">Studio appointment book</h1>
+			<p class="intro">Manage manicure and nail-art appointments in this browser.</p>
+		</section>
+		<p id="storage-error" class="error" role="alert" hidden>Browser storage is unavailable. Open this page in a browser that allows site data to book an appointment.</p>
+		<div class="workspace">
+			<section class="panel" aria-labelledby="booking-heading">
+				<h2 id="booking-heading">New appointment</h2>
+				<form id="booking-form">
+					<fieldset id="booking-fields" class="booking-fields" disabled>
+						<div class="field-pair">
+							<label for="guest">Client name
+								<input id="guest" name="guest" type="text" autocomplete="name" maxlength="80" required>
+							</label>
+							<label for="service">Service
+								<select id="service" name="service">
+									<option value="manicure">Standard manicure</option>
+									<option value="custom">Custom nail art</option>
+								</select>
+							</label>
+						</div>
+						<label id="notes-field" for="notes" hidden>Design notes <span class="optional">(optional)</span>
+							<textarea id="notes" name="notes" maxlength="300" rows="3" placeholder="Colors, patterns, or details for the studio"></textarea>
+						</label>
+						<label for="booking-date">Date
+							<input id="booking-date" name="date" type="date" required>
+						</label>
+						<fieldset class="time-field">
+							<legend>Time</legend>
+							<div id="booking-times" class="time-grid"></div>
+							<p id="availability" class="availability"></p>
+						</fieldset>
+						<button class="primary" type="submit" id="booking-submit">Book appointment</button>
+					</fieldset>
+					<p id="feedback" class="status" role="status"></p>
+				</form>
+			</section>
+			<section class="panel owner" id="book" aria-labelledby="book-heading">
+				<h2 id="book-heading">Schedule</h2>
+				<p class="book-intro">Approve custom nail art and changes here.</p>
+				<p id="empty-book" class="empty-book" hidden>Your appointments will appear here.</p>
+				<ul id="appointments" class="appointments"></ul>
+			</section>
+		</div>
+	</main>
+	<footer>
+		<span class="footer-brand">Studio Booking</span>
+		<span>Times use your device’s local time.</span>
+	</footer>
+
+	<template id="appointment-template">
+		<li class="appointment">
+			<div class="appointment-heading">
+				<div>
+					<h3 class="guest-name" tabindex="-1"></h3>
+					<p class="service-name"></p>
+				</div>
+				<span class="booking-state"></span>
+			</div>
+			<p class="schedule"></p>
+			<p class="design-notes" hidden></p>
+			<p class="requested-move" hidden></p>
+			<button type="button" class="quiet appointment-action" hidden></button>
+			<form class="move-form" hidden>
+				<div class="field-pair">
+					<label>New date
+						<input name="date" type="date" required>
+					</label>
+					<label>New time
+						<select name="time" required></select>
+					</label>
+				</div>
+				<div class="move-actions">
+					<button type="submit" class="primary">Request change</button>
+					<button type="button" class="quiet cancel-move">Cancel</button>
+				</div>
+			</form>
+		</li>
+	</template>
 </body>
 </html>
