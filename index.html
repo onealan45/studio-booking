@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'; img-src 'none'">
+<title>Studio Booking · Interactive Case Study</title>
+<meta name="description" content="An interactive case study of a LINE-first booking workflow for a one-person nail studio.">
+<link rel="stylesheet" href="style.css">
+<script src="demo.js" defer></script>
+</head>
+<body>
+<header class="masthead"><div class="brand"><span class="mark" aria-hidden="true">✦</span> Studio Booking</div><a href="#build">About the build</a></header>
+<main>
+<section class="hero" aria-labelledby="headline">
+<p class="eyebrow">PRODUCT CASE STUDY</p>
+<h1 id="headline">A booking desk<br>for one nail studio.</h1>
+<p class="intro">A LINE-first workflow that confirms standard appointments, routes custom requests to the owner, and keeps a confirmed slot protected during rescheduling.</p>
+<a class="primary intro-link" href="#demo">Try the workflow</a>
+</section>
+<section id="demo" class="demo" aria-labelledby="demo-heading">
+<div class="demo-header"><div><h2 id="demo-heading">Try a booking scenario</h2><p>Interactive simulation with fictional appointments.</p></div><button type="button" id="reset" class="quiet">Reset scenario</button></div>
+<div class="scenario-nav" aria-label="Booking scenarios">
+<button type="button" data-scenario="standard" aria-pressed="true">Standard booking</button>
+<button type="button" data-scenario="custom" aria-pressed="false">Custom request</button>
+<button type="button" data-scenario="reschedule" aria-pressed="false">Reschedule</button>
+</div>
+<div class="workspace">
+<section class="panel" aria-labelledby="customer-heading">
+<h3 id="customer-heading">Customer view</h3>
+<p id="customer-detail"></p>
+<button type="button" id="customer-action" class="primary"></button>
+</section>
+<section class="panel owner" aria-labelledby="owner-heading">
+<h3 id="owner-heading">Studio view</h3>
+<p id="owner-detail"></p>
+<button type="button" id="owner-action" class="primary" hidden></button>
+<dl id="slots" hidden><div><dt>10:00 · Original</dt><dd id="original-slot"></dd></div><div><dt>14:00 · Requested</dt><dd id="requested-slot"></dd></div></dl>
+</section>
+</div>
+<p id="status" role="status" class="status"></p>
+</section>
+<section id="build" class="build" aria-labelledby="build-heading">
+<h2 id="build-heading">What I’m building</h2>
+<div><p>The underlying project is a booking system for an independent nail studio. Customers enter from LINE, choose a service and a time, and can include a reference image. The studio owner sees requests requiring manual review.</p>
+<h3>Next with Grok Build</h3><p>I plan to review the booking system’s Playwright suite with Grok Build. I’ll start with the rescheduling flow shown here. Both slots should stay held during review, and a second customer should be able to book 10:00 after approval.</p></div>
+</section>
+</main>
+<footer>Studio Booking <span>Demonstration data only</span></footer>
+</body>
+</html>
